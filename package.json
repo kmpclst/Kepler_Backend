@@ -10,7 +10,7 @@
     "build": "tsc",
     "dev": "tsx src/index.ts"
   },
-  "author": "Farshid Hossain",
+  "author": "Supratim Mukherjee and Farshid Hossain",
   "license": "ISC",
   "dependencies": {
     "@zoomus/websdk": "^2.18.3",

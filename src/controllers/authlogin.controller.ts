@@ -12,14 +12,12 @@ dotenv.config();
 
 const authlogin = async (req: Request, res: Response) => {
 
-  console.log("Árrived");
-
-  const userdetails = useragent.parse(req.headers["user-agent"]);
-  const ipRaw = req.headers["x-forwarded-for"];
-  const ip = ipRaw?.split(",")[0].trim();
-  const response = await axios.get(
-    `https://ipinfo.io/${ip}/json?token=c13532365e8939`
-  );
+  // const userdetails = useragent.parse(req.headers["user-agent"]);
+  // const ipRaw = req.headers["x-forwarded-for"];
+  // const ip = ipRaw?.split(",")[0].trim();
+  // const response = await axios.get(
+  //   `https://ipinfo.io/${ip}/json?token=c13532365e8939`
+  // );
 
   const mail = await collection.find({ email: req.body.email });
   const courseDetails = await admittedCoursesModel.find({email: req.body.email})
@@ -56,14 +54,17 @@ const authlogin = async (req: Request, res: Response) => {
       name: mail[0].name,
       token: accessToken,
       details: JSON.stringify({
-        OperatingSystem: userdetails.os,
-        Browser: userdetails.device,
-        class: userdetails.family,
-        patch: userdetails.patch,
-        major: userdetails.major,
-        minor: userdetails.minor,
+        // OperatingSystem: userdetails.os,
+        // Browser: userdetails.device,
+        // class: userdetails.family,
+        // patch: userdetails.patch,
+        // major: userdetails.major,
+        // minor: userdetails.minor,
+        OperatingSystem: "Windows",
+        Browser: "Google Chrome"
       }),
-      locations: JSON.stringify(response.data),
+      // locations: JSON.stringify(response.data),
+      locations: "Kolkata"
     });
     await tokenElement.save();
 
@@ -130,14 +131,17 @@ const authlogin = async (req: Request, res: Response) => {
         logintime: Date.now(),
         status: "active",
         details: JSON.stringify({
-          OperatingSystem: userdetails.os,
-          Browser: userdetails.device,
-          class: userdetails.family,
-          patch: userdetails.patch,
-          major: userdetails.major,
-          minor: userdetails.minor,
+          // OperatingSystem: userdetails.os,
+          // Browser: userdetails.device,
+          // class: userdetails.family,
+          // patch: userdetails.patch,
+          // major: userdetails.major,
+          // minor: userdetails.minor,
+          OperatingSystem: "Windows",
+          Browser: "Google Chrome"
         }),
-        locations: JSON.stringify(response.data),
+        // locations: JSON.stringify(response.data),
+        locations: "Kolkata"
       });
       await historyElement.save();
     }

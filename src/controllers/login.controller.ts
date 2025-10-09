@@ -149,7 +149,8 @@ const loginaction = async (req: Request, res: Response) => {
         OperatingSystem: "Windows",
         Browser: "Google"
       }),
-      locations: JSON.stringify(response.data),
+      // locations: JSON.stringify(response.data),
+      locations: "Kolkata"
     });
     await historyElement.save();
   }

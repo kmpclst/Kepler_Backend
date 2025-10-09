@@ -39,7 +39,6 @@ const corsConfig = {
   origin: [
     "https://kepler-22b.vercel.app",
     "http://localhost:3001",
-    "https://8ppzcvlk-3001.inc1.devtunnels.ms",
   ],
   credentials: true,
 };
@@ -85,7 +84,7 @@ export const RAZORPAY_KEY_ID = config.RAZORPAY_KEY_ID;
 export const RAZORPAY_SECRET = config.RAZORPAY_SECRET;
 export const OAuth2Client = new google.auth.OAuth2(config.GMAIL_CLIENT_ID, config.GMAIL_CLIENT_SECRET, config.GMAIL_REDIRECT_URI);
 
-export const codeRunnerIP = '13.200.236.32'
+export const codeRunnerIP = '43.205.131.231'  //to be changes as and when required.
 const port = config.PORT || 8000;
 const hostname = "0.0.0.0";
 export const redis = new Redis(config.REDIS_URL!, {
